@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpressGold Invest - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a, #1a1208);
+            color: white;
+        }
+        .card {
+            background: rgba(26, 18, 8, 0.85);
+            border: 1px solid rgba(250, 204, 21, 0.4);
+        }
+        .btn-gold {
+            background: linear-gradient(90deg, #facc15, #eab308);
+            color: #111827;
+        }
+        .stat-value {
+            font-size: 2.25rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #facc15, #fefce8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-12">
+    <div class="bg-black/80 px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <i class="fa-solid fa-coins text-3xl text-yellow-400"></i>
+            <h1 class="text-2xl font-bold">EXPRESS<span class="text-yellow-400">GOLD</span></h1>
+        </div>
+        <div class="flex items-center gap-4">
+            <p id="userNameDisplay" class="font-semibold"></p>
+            <button onclick="logout()" class="px-5 py-2 bg-zinc-800 hover:bg-red-600 rounded-xl text-sm">Logout</button>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 pt-8">
+        <h2 id="userNameBig" class="text-5xl font-bold mb-8">Welcome</h2>
+
+        <div class="grid grid-cols-3 gap-4 mb-10">
+            <button onclick="showBTCDepositModal()" class="card p-8 rounded-3xl btn-gold flex flex-col items-center h-52 hover:scale-105">
+                <i class="fa-solid fa-arrow-down-to-bracket text-6xl mb-4"></i>
+                <h3 class="text-2xl font-bold">DEPOSIT BTC</h3>
+            </button>
+
+            <button onclick="showWithdrawModal()" class="card p-8 rounded-3xl flex flex-col items-center h-52 border border-yellow-500/50">
+                <i class="fa-solid fa-arrow-up-from-bracket text-6xl mb-4 text-yellow-400"></i>
+                <h3 class="text-2xl font-bold text-yellow-400">WITHDRAW BTC</h3>
+            </button>
+
+            <button onclick="investFromBalance()" class="card p-8 rounded-3xl flex flex-col items-center h-52">
+                <i class="fa-solid fa-chart-line text-6xl mb-4 text-yellow-400"></i>
+                <h3 class="text-2xl font-bold">INVEST FROM BALANCE</h3>
+            </button>
+        </div>
+
+        <div class="grid grid-cols-4 gap-4">
+            <div class="card rounded-3xl p-6"><div class="stat-value">$0.00</div><p class="text-gray-400">Total Balance</p></div>
+            <div class="card rounded-3xl p-6"><div class="stat-value">$0.00</div><p class="text-gray-400">Active Deposits</p></div>
+            <div class="card rounded-3xl p-6"><div class="stat-value">$0.00</div><p class="text-gray-400">Earnings</p></div>
+            <div class="card rounded-3xl p-6"><div class="stat-value">$0.00</div><p class="text-gray-400">Withdrawn</p></div>
+        </div>
+    </div>
+
+    <!-- Deposit Modal -->
+    <div id="depositModal" class="hidden fixed inset-0 bg-black/90 flex items-center justify-center z-50">
+        <div class="bg-zinc-900 rounded-3xl p-8 max-w-md w-full mx-4">
+            <h2 class="text-3xl font-bold text-center mb-6">Deposit BTC</h2>
+            <div class="bg-black p-6 rounded-2xl text-center font-mono mb-6">
+                bc1qvtsnwfcw45d4lnvcju8v7jru482xtf4v2yccax
+            </div>
+            <button onclick="closeModal()" class="w-full py-4 bg-zinc-700 rounded-2xl">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Show saved username
+        document.addEventListener("DOMContentLoaded", () => {
+            const name = localStorage.getItem("userName");
+            if (name) {
+                document.getElementById("userNameDisplay").textContent = name;
+                document.getElementById("userNameBig").textContent = name;
+            }
+        });
+
+        function showBTCDepositModal() {
+            document.getElementById('depositModal').classList.remove('hidden');
+        }
+        function closeModal() {
+            document.getElementById('depositModal').classList.add('hidden');
+        }
+        function showWithdrawModal() {
+            prompt("Enter BTC amount to withdraw:");
+        }
+        function investFromBalance() {
+            alert("Investment feature activated.");
+        }
+        function logout() {
+            localStorage.clear();
+            window.location.href = "index.html";
+        }
+    </script>
+</body>
+</html>

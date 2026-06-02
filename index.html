@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en"> 
+<head>
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXPRESS GOLD INVESTMENTS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@700&amp;display=swap');
+        
+        :root {
+            --gold: #f59e0b;
+        }
+        
+        .tail-container {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(180deg, #1a120b 0%, #0f0a05 100%);
+        }
+        
+        .gold-gradient {
+            background: linear-gradient(90deg, #f59e0b, #fbbf24, #fcd34d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-link {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-link:hover {
+            color: #f59e0b;
+            transform: translateY(-2px);
+        }
+        
+        .hero-text {
+            text-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
+        }
+        
+        .glow {
+            box-shadow: 0 0 25px -5px rgb(245 158 11 / 0.5);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+        }
+        
+        .input-focus {
+            transition: all 0.3s ease;
+        }
+        
+        .input-focus:focus {
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.3);
+            border-color: #f59e0b;
+        }
+    </style>
+</head>
+<body class="tail-container bg-zinc-950 text-white overflow-x-hidden">
+    <!-- NAVBAR -->
+    <nav class="bg-black border-b border-amber-900 sticky top-0 z-50">
+        <div class="max-w-screen-2xl mx-auto">
+            <!-- Top bar -->
+            <div class="bg-zinc-900 py-2 text-xs flex items-center justify-between px-5">
+                <div class="flex items-center gap-x-8">
+                    <div class="flex items-center gap-x-2">
+                        <span class="text-amber-400 font-medium">Company Number:</span>
+                        <span class="font-mono text-amber-300">01387452</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-x-6 text-sm">
+                    <div class="flex items-center gap-x-1.5 cursor-pointer hover:text-amber-400 transition-colors">
+                        <span>English</span>
+                        <i class="fa-solid fa-chevron-down text-xs"></i>
+                    </div>
+                    <a href="btc-dashboard.html"
+   class="px-5 py-1.5 bg-zinc-800 hover:bg-amber-900 rounded-full text-sm font-medium transition-colors">
+    Dashboard
+</a>
+                    <button onclick="logout()" 
+                            class="px-5 py-1.5 bg-red-900/70 hover:bg-red-800 rounded-full text-sm font-medium transition-colors">
+                        Logout
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Main nav -->
+            <div class="px-6 py-5 flex items-center justify-between">
+                <div class="flex items-center gap-x-3">
+                    <!-- Logo -->
+                    <div class="w-10 h-10 bg-gradient-to-br from-amber-400 to-yellow-600 rounded-2xl flex items-center justify-center shadow-inner">
+                        <span class="text-white font-bold text-2xl leading-none mt-0.5">EG</span>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-bold tracking-tighter">EXPRESS</span><span class="text-2xl font-bold tracking-tighter text-amber-400">GOLD</span>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                    <a href="#" onclick="smoothScrollTo('hero')" class="nav-link text-white">Home</a>
+                    <a href="#" onclick="smoothScrollTo('plans')" class="nav-link text-white">Plans</a>
+                    <a href="#" class="nav-link text-white">Markets</a>
+                    <a href="#" class="nav-link text-white">About</a>
+                    <a href="#" class="nav-link text-white">Contact</a>
+                </div>
+                
+                <div class="flex items-center gap-x-3">
+                    <button onclick="showLoginModal()" 
+                            class="px-6 py-2.5 text-sm font-semibold border border-amber-400 hover:bg-amber-400 hover:text-zinc-900 rounded-3xl transition-all">
+                        Log In
+                    </button>
+                    <button onclick="showRegistrationModal()" 
+                            class="px-6 py-2.5 bg-gradient-to-r from-amber-400 to-yellow-500 text-zinc-900 font-semibold rounded-3xl transition-all hover:brightness-110">
+                        Registration
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-bg min-h-[80vh] flex items-center relative">
+        <div class="absolute inset-0 bg-[radial-gradient(at_center,#451a03_0%,transparent_70%)] opacity-50"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 pt-20 pb-16 grid md:grid-cols-2 gap-12 items-center relative z-10">
+            <!-- Left content -->
+            <div class="space-y-8">
+                <div class="inline-flex items-center gap-x-2 bg-white/10 backdrop-blur-md px-5 py-2 rounded-3xl text-sm">
+                    <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                    <span class="text-emerald-300 font-medium">LIVE TRADING PLATFORM</span>
+                </div>
+                
+                <h1 class="text-3xl md:text-6xl md:text-7xl font-bold leading-none tracking-tighter hero-text">
+    INVESTMENT PLATFORM<br>FOR
+    <span class="gold-gradient">digital assets</span>
+</h1>
+                
+                <p class="max-w-md text-lg text-zinc-400">
+                    Trade gold, crypto, and digital assets with institutional-grade security and lightning-fast execution.
+                </p>
+                
+                <div class="flex items-center gap-x-4">
+                    <button onclick="showLoginModal()" 
+                            class="px-6 py-3" bg-zinc-800 hover:bg-zinc-700 rounded-3xl font-semibold text-lg flex items-center gap-x-3 transition-all">
+                        <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                        <span>Log In</span>
+                    </button>
+                    
+                    <button onclick="showRegistrationModal()" 
+                            class="px-8 py-4 bg-gradient-to-r from-amber-400 to-yellow-500 text-zinc-900 rounded-3xl font-semibold text-lg flex-1 md:flex-none hover:brightness-110 transition-all">
+                        Get Started Free
+                    </button>
+                </div>
+                
+                <div class="flex items-center gap-x-8 pt-6">
+                    <div class="flex items-center gap-x-4">
+                        <div class="flex -space-x-3">
+                            <div class="w-7 h-7 bg-amber-300 rounded-full border-2 border-zinc-900 flex items-center justify-center text-[10px] font-bold">G</div>
+                            <div class="w-7 h-7 bg-emerald-300 rounded-full border-2 border-zinc-900 flex items-center justify-center text-[10px] font-bold">B</div>
+                        </div>
+                        <div class="text-xs"><div class="text-emerald-400 font-medium">4.98/5</div>
+                            <div class="text-zinc-500">from 12k traders</div>
+                        </div>
+                    </div>
+                    
+                    <div class="h-10 w-px bg-zinc-700"></div>
+                    
+                    <div>
+                        <div class="flex items-center gap-x-1 text-amber-400">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right visual -->
+            <div class="relative hidden md:flex justify-end">
+                <div class="relative">
+                    <!-- Floating gold cubes -->
+                    <div class="absolute -left-12 top-12 w-6 h-6 bg-gradient-to-br from-amber-300 to-yellow-600 rotate-45 shadow-2xl"></div>
+                    <div class="absolute -right-8 bottom-32 w-8 h-8 bg-gradient-to-br from-amber-300 to-yellow-600 rotate-12 shadow-2xl"></div>
+                    <div class="absolute left-1/3 top-1/2 w-5 h-5 bg-gradient-to-br from-amber-300 to-yellow-600 -rotate-12 shadow-2xl"></div>
+                    
+                    <!-- Man illustration -->
+                    <div class="bg-gradient-to-b from-amber-900/30 to-transparent p-6 rounded-[4rem] border border-amber-400/20">
+                        <img src="https://images.unsplash.com/photo-1621416894569-0f39ed31d247?auto=format&fit=crop&w=420&q=80"
+     alt="Gold bullion investment"
+     class="w-full max-w-[420px] rounded-3xl shadow-2xl">
+                    </div>
+                    
+                    <!-- Spotlight effect -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent rounded-[4rem]"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom accent -->
+        <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-amber-400 to-transparent"></div>
+    </section>
+
+    <!-- TRUST BAR -->
+    <div class="bg-black py-6 border-b border-zinc-800">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <div class="flex flex-wrap justify-center items-center gap-x-12 gap-y-6 opacity-65">
+                <div class="flex items-center gap-x-3">
+                    <i class="fa-solid fa-shield-halved text-3xl text-amber-400"></i>
+                    <div>
+                        <div class="text-xs text-zinc-400">SECURE</div>
+                        <div class="text-sm font-semibold">Bank-grade encryption</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-x-3">
+                    <i class="fa-solid fa-bolt text-3xl text-amber-400"></i>
+                    <div>
+                        <div class="text-xs text-zinc-400">INSTANT</div>
+                        <div class="text-sm font-semibold">Withdrawals in minutes</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-x-3">
+                    <i class="fa-solid fa-globe text-3xl text-amber-400"></i>
+                    <div>
+                        <div class="text-xs text-zinc-400">GLOBAL</div>
+                        <div class="text-sm font-semibold">24/7 market access</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD PREVIEW / INVESTMENT PLANS -->
+    <section id="plans" class="py-24 bg-zinc-900">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <span class="uppercase tracking-widest text-amber-400 text-sm font-medium">START EARNING</span><h2 class="text-5xl font-bold tracking-tighter">Investment Plans</h2>
+                </div>
+                <a href="btc-dashboard.html"
+   class="text-amber-400 flex items-center gap-x-2 hover:gap-x-3 transition-all cursor-pointer">
+                    <span class="font-medium">View Full Dashboard</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+    <!-- Starter Plan -->
+    <div class="bg-zinc-900 border border-amber-500 rounded-3xl p-6 text-center">
+        <h3 class="text-2xl font-bold text-amber-400 mb-4">Starter Plan</h3>
+
+        <div class="text-4xl font-bold text-white mb-4">
+            5%
+        </div>
+
+        <p class="text-zinc-300 mb-2">After 3 Days</p>
+        <p class="text-zinc-300">Min Deposit: $1,000</p>
+        <p class="text-zinc-300">Max Deposit: $4,999</p>
+
+        <p class="text-green-400 mt-4">
+            Principal Back on Maturity
+        </p>
+
+        <button class="mt-6 w-full bg-amber-500 hover:bg-amber-600 text-black font-bold py-3 rounded-xl">
+            Invest Now
+        </button>
+    </div>
+
+    <!-- Bronze Plan -->
+    <div class="bg-zinc-900 border border-amber-500 rounded-3xl p-6 text-center">
+        <h3 class="text-2xl font-bold text-amber-400 mb-4">Bronze Plan</h3>
+
+        <div class="text-4xl font-bold text-white mb-4">
+            10%
+        </div>
+
+        <p class="text-zinc-300 mb-2">After 5 Days</p>
+        <p class="text-zinc-300">Min Deposit: $5,000</p>
+        <p class="text-zinc-300">Max Deposit: $9,999</p>
+
+        <p class="text-green-400 mt-4">
+            Principal Back on Maturity
+        </p>
+
+        <button class="mt-6 w-full bg-amber-500 hover:bg-amber-600 text-black font-bold py-3 rounded-xl">
+            Invest Now
+        </button>
+    </div>
+
+    <!-- Pro Plan -->
+    <div class="bg-zinc-900 border border-amber-500 rounded-3xl p-6 text-center">
+        <h3 class="text-2xl font-bold text-amber-400 mb-4">Pro Plan</h3>
+
+        <div class="text-4xl font-bold text-white mb-4">
+            15%
+        </div>
+
+        <p class="text-zinc-300 mb-2">After 7 Days</p>
+        <p class="text-zinc-300">Min Deposit: $10,000</p>
+        <p class="text-zinc-300">Max Deposit: $19,999</p>
+
+        <p class="text-green-400 mt-4">
+            Principal Back on Maturity
+        </p>
+
+        <button class="mt-6 w-full bg-amber-500 hover:bg-amber-600 text-black font-bold py-3 rounded-xl">
+            Invest Now
+        </button>
+    </div>
+
+    <!-- VIP Plan -->
+    <div class="bg-zinc-900 border border-amber-500 rounded-3xl p-6 text-center">
+        <div class="bg-amber-500 text-black font-bold py-2 rounded-lg mb-4">
+            VIP PLAN
+        </div>
+
+        <div class="text-4xl font-bold text-white mb-4">
+            25%
+        </div>
+
+        <p class="text-zinc-300 mb-2">After 10 Days</p>
+        <p class="text-zinc-300">Min Deposit: $20,000</p>
+        <p class="text-zinc-300">Max Deposit: Unlimited</p>
+
+        <p class="text-green-400 mt-4">
+            Principal Back on Maturity
+        </p>
+
+        <button class="mt-6 w-full bg-amber-500 hover:bg-amber-600 text-black font-bold py-3 rounded-xl">
+            Invest Now
+        </button>
+    </div>
+
+</div>
+            
+            <!-- Sample Plans -->
+            <div class="mt-16">
+                <h3 class="text-2xl font-semibold mb-8">Available Plans</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- Plan 1 -->
+                    
+          
+                    </div>
+                    
+                    <!-- Plan 2 -->
+                    <div class="bg-zinc-950 border border-amber-400/30 hover:border-amber-400 rounded-3xl p-8 card-hover group relative">
+                        <div class="absolute -top-3 right-6 bg-amber-400 text-zinc-900 text-xs font-bold px-6 py-1 rounded-b-3xl">MOST POPULAR</div>
+                        <div class="flex justify-between">
+                            <div class="text-lg font-semibold">Express Pro</div>
+                            <div class="px-4 py-1 bg-amber-900/60 text-amber-400 text-xs font-medium rounded-2xl">7.2% daily</div>
+                        </div>
+                        <div class="mt-8 text-5xl font-bold">$2,500 <span class="text-base font-normal text-zinc-400">min</span></div>
+                        <ul class="mt-8 space-y-4 text-sm">
+                            <li class="flex items-center gap-x-3"><i class="fa-solid fa-check text-emerald-400"></i> All assets + NFTs</li>
+                            <li class="flex items-center gap-x-3"><i class="fa-solid fa-check text-emerald-400"></i> 90 days lock</li>
+                            <li class="flex items-center gap-x-3"><i class="fa-solid fa-check text-emerald-400"></i> Priority support</li>
+                        </ul>
+                        <button onclick="investNow()" 
+                                class="mt-10 w-full py-6 bg-gradient-to-r from-amber-400 to-yellow-500 text-zinc-900 rounded-3xl font-semibold text-lg group-hover:scale-105 transition-transform">
+                            Invest Now
+                        </button>
+                    </div>
+                    
+                    <!-- Plan 3 -->
+                    <div class="bg-zinc-950 border border-amber-400/30 hover:border-amber-400 rounded-3xl p-8 card-hover group">
+                        <div class="flex justify-between">
+                            <div class="text-lg font-semibold">Elite Vault</div>
+                            <div class="px-4 py-1 bg-amber-900/60 text-amber-400 text-xs font-medium rounded-2xl">12% daily</div>
+                        </div>
+                        <div class="mt-8 text-5xl font-bold">$10,000 <span class="text-base font-normal text-zinc-400">min</span></div>
+                        <ul class="mt-8 space-y-4 text-sm">
+                            <li class="flex items-center gap-x-3"><i class="fa-solid fa-check text-emerald-400"></i> VIP access</li>
+                            <li class="flex items-center gap-x-3"><i class="fa-solid fa-check text-emerald-400"></i> 180 days lock</li>
+                            <li class="flex items-center gap-x-3"><i class="fa-solid fa-check text-emerald-400"></i> Personal manager</li>
+                        </ul>
+                        <button onclick="investNow()" 
+                                class="mt-10 w-full py-6 bg-gradient-to-r from-amber-400 to-yellow-500 text-zinc-900 rounded-3xl font-semibold text-lg group-hover:scale-105 transition-transform">
+                            Invest Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOGIN MODAL -->
+    <div id="login-modal" class="fixed inset-0 bg-black/80 hidden flex items-center justify-center z-[100]">
+        <div class="bg-zinc-900 w-full max-w-md mx-4 rounded-3xl overflow-y-auto max-h-[90vh]">
+            <!-- Modal header -->
+            <div class="px-8 pt-8 pb-4 flex justify-center">
+                <div class="flex items-center gap-x-3"><div class="w-9 h-9 bg-gradient-to-br from-amber-400 to-yellow-600 rounded-2xl flex items-center justify-center">
+                        <span class="text-zinc-900 font-bold text-2xl">EG</span>
+                    </div>
+                    <div class="font-bold text-2xl tracking-tighter">EXPRESS GOLD</div>
+                </div>
+            </div>
+            
+            <div class="px-8 pb-8">
+                <h2 class="text-center text-3xl font-semibold mb-2">Welcome Back</h2>
+                <p class="text-center text-zinc-400 mb-8">Sign in to your account</p>
+                
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm text-zinc-400 mb-2">Username or Email</label>
+                        <input id="login-email" type="text" 
+                               class="input-focus w-full bg-zinc-800 border border-zinc-700 focus:border-amber-400 rounded-3xl px-6 py-5 outline-none text-lg"
+                               placeholder="Enter username or email">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm text-zinc-400 mb-2">Password</label>
+                        <div class="relative">
+                            <input id="login-password" type="password" 
+                                   class="input-focus w-full bg-zinc-800 border border-zinc-700 focus:border-amber-400 rounded-3xl px-6 py-5 outline-none text-lg"
+                                   placeholder="Enter password">
+                            <button onclick="togglePassword(this)" class="absolute right-6 top-1/2 -translate-y-1/2 text-zinc-400">
+                                👁️
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-end">
+                        <a href="#" class="text-amber-400 hover:text-amber-300 text-sm">Forgot password?</a>
+                    </div>
+                    
+                    <button onclick="performLogin()" 
+                            class="w-full py-6 bg-gradient-to-r from-amber-400 to-yellow-500 text-zinc-900 font-bold text-xl rounded-3xl">
+                        SIGN IN
+                    </button>
+                    
+                    <div class="text-center text-sm text-zinc-400">
+                        Don't have an account? 
+                        <span onclick="switchToRegister()" class="text-amber-400 hover:underline cursor-pointer">Create account</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div onclick="hideLoginModal()" 
+                 class="text-center py-6 border-t border-zinc-800 text-zinc-400 hover:text-white cursor-pointer">
+                Close
+            </div>
+        </div>
+    </div>
+
+    <!-- REGISTRATION MODAL -->
+    <div id="register-modal"
+     class="fixed inset-0 bg-black/80 hidden flex items-center justify-center p-4 overflow-y-auto z-[100]">
+        <div class="bg-zinc-900 w-full max-w-md mx-4 rounded-3xl overflow-y-auto max-h-[90vh]">
+            <div class="px-8 pt-8 pb-4 flex justify-center">
+                <div class="flex items-center gap-x-3">
+                    <div class="w-9 h-9 bg-gradient-to-br from-amber-400 to-yellow-600 rounded-2xl flex items-center justify-center">
+                        <span class="text-zinc-900 font-bold text-2xl">EG</span>
+                    </div>
+                    <div class="font-bold text-2xl tracking-tighter">EXPRESS GOLD</div>
+                </div>
+            </div>
+            
+            <div class="px-8 pb-8">
+                <h2 class="text-center text-3xl font-semibold mb-2">Create Account</h2>
+                <p class="text-center text-zinc-400 mb-8">Join thousands of successful traders</p>
+                
+                <div class="space-y-3">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <input type="text" placeholder="First name"class="input-focus w-full bg-zinc-800 border border-zinc-700 focus:border-amber-400 rounded-3xl px-6 py-4">
+                        </div>
+                        <div>
+                            <input type="text" placeholder="Last name" 
+                                   class="input-focus w-full bg-zinc-800 border border-zinc-700 focus:border-amber-400 rounded-3xl px-6 py-4">
+                        </div>
+                    </div>
+                    
+                    <input id="reg-email" type="email" placeholder="Email address" 
+                           class="input-focus w-full bg-zinc-800 border border-zinc-700 focus:border-amber-400 rounded-3xl px-6 py-4">
+                           <input id="reg-username"
+       type="text"
+       placeholder="Username"
+       class="input-focus w-full bg-zinc-800 border border-zinc-700 focus:border-amber-400 rounded-3xl px-6 py-4">
+       <input id="reg-btc"
+       type="text"
+       placeholder="Bitcoin Wallet Address"
+       class="input-focus w-full bg-zinc-800 border border-zinc-700 focus:border-amber-400 rounded-3xl px-6 py-4">
+                    
+                    <input id="reg-password" type="password" placeholder="Create password"
+       class="input-focus w-full bg-zinc-800 border border-zinc-700 focus:border-amber-400 rounded-3xl px-6 py-4">
+
+<div class="flex items-start gap-2 text-xs text-zinc-400">
+    <input id="agree-terms"
+           type="checkbox"
+           class="mt-1 w-4 h-4 accent-amber-400 cursor-pointer">
+
+    <label for="agree-terms" class="leading-relaxed cursor-pointer">
+        I agree to the
+        <a href="#" class="text-amber-400 hover:underline">
+            Terms & Conditions
+        </a>
+        and
+        <a href="#" class="text-amber-400 hover:underline">
+            Privacy Policy
+        </a>.
+    </label>
+</div>
+
+<button onclick="goToDashboard()" 
+        class="bg-yellow-400 hover:bg-yellow-300 text-black font-bold py-4 px-12 rounded-3xl text-xl transition-all active:scale-95">
+    CREATE ACCOUNT & CONTINUE
+</button>
+                </div>
+            </div>
+            
+            <div onclick="hideRegisterModal()" 
+                 class="text-center py-6 border-t border-zinc-800 text-zinc-400 hover:text-white cursor-pointer">
+                Close
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-black pt-20 pb-12">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-y-12">
+                <div>
+                    <div class="flex items-center gap-x-3 mb-6">
+                        <div class="w-9 h-9 bg-gradient-to-br from-amber-400 to-yellow-600 rounded-2xl flex items-center justify-center">
+                            <span class="text-zinc-900 font-bold text-3xl">EG</span>
+                        </div>
+                        <span class="font-bold text-3xl">EXPRESS GOLD</span>
+                    </div>
+                    <p class="text-zinc-400 max-w-[200px]">Premium trading experience for the modern investor.</p>
+                </div>
+                
+                <div>
+                    <div class="font-medium mb-6">Platform</div>
+                    <div class="space-y-3 text-sm text-zinc-400">
+                        <div>Trading</div>
+                        <div>Markets</div>
+                        <div>Portfolio</div>
+                        <div>Analytics</div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="font-medium mb-6">Company</div>
+                    <div class="space-y-3 text-sm text-zinc-400">
+                        <div>About Us</div>
+                        <div>Careers</div>
+                        <div>Blog</div>
+                        <div>Press</div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="font-medium mb-6">Legal</div>
+                    <div class="space-y-3 text-sm text-zinc-400">
+                        <div>Privacy Policy</div>
+                        <div>Terms of Service</div>
+                        <div>Compliance</div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="font-medium mb-6">Contact</div>
+                    <div class="text-amber-400">supportexpressgoldinvest@gmail.com</div>
+                    <div class="mt-8">
+                        <div class="flex gap-x-5 text-2xl">
+                            <i class="fa-brands fa-x-twitter cursor-pointer hover:text-amber-400"></i>
+                            <i class="fa-brands fa-telegram cursor-pointer hover:text-amber-400"></i>
+                            <i class="fa-brands fa-linkedin cursor-pointer hover:text-amber-400"></i>
+                        </div></div>
+                </div>
+            </div>
+            
+            <div class="mt-20 pt-8 border-t border-zinc-900 text-center text-xs text-zinc-500">
+                © 2026 Express Gold Investments. All rights reserved. | Company No. 01387452
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind script already included
+        
+        function smoothScrollTo(section) {
+            if (section === 'hero') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (section === 'plans') {
+                document.getElementById('plans').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+        
+        function showLoginModal() {
+            document.getElementById('login-modal').classList.remove('hidden');
+            document.getElementById('login-modal').classList.add('flex');
+        }
+        
+        function hideLoginModal() {
+            const modal = document.getElementById('login-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        
+        function showRegistrationModal() {
+            hideLoginModal();
+            document.getElementById('register-modal').classList.remove('hidden');
+            document.getElementById('register-modal').classList.add('flex');
+        }
+        
+        function hideRegisterModal() {
+            const modal = document.getElementById('register-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        
+        function switchToRegister() {
+            hideLoginModal();
+            showRegistrationModal();
+        }
+        
+        function togglePassword(btn) {
+            const input = btn.previousElementSibling;
+            if (input.type === "password") {
+                input.type = "text";
+                btn.textContent = "🙈";
+            } else {
+                input.type = "password";
+                btn.textContent = "👁️";
+            }
+        }
+        
+        function performLogin() {
+    const email = document.getElementById('login-email').value;
+
+    if (email.trim() !== '') {
+        alert("✅ Login successful! Welcome back.");
+
+        setTimeout(() => {
+            window.location.href = "btc-dashboard.html";
+        }, 500);
+    } else {
+        alert("Please enter your credentials");
+    }
+}
+        
+        function performRegistration() {
+    const email = document.getElementById('reg-email').value;
+
+    if (email.trim() !== '') {
+        alert("🎉 Account created successfully!");
+
+        setTimeout(() => {
+            window.location.href = "dashboard.html";
+        }, 500);
+    } else {
+        alert("Please fill in the required fields");
+    }
+}
+        
+        function showDashboard() {
+            alert("📊 Welcome to your Express Gold Dashboard!\n\nActive Investments: 0\nTotal Invested: $0.00\nExpected Returns: $0.00\n\nStart investing today to see real results.");
+            // Scroll to plans
+            document.getElementById('plans').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function investNow() {
+            alert("💰 Investment flow started!\n\nPlease log in or register to continue with your selected plan.");
+            showLoginModal();
+        }
+        
+        function logout() {
+            if (confirm("Logout from your account?")) {
+                alert("👋 You have been logged out.");
+            }
+        }
+        
+        // Close modals when pressing ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === "Escape") {
+                hideLoginModal();
+                hideRegisterModal();
+            }
+        });
+        
+        // Initialize
+        function init() {
+            console.log('%cExpress Gold Investments replica loaded successfully ✨', 'color:#f59e0b; font-family:monospace');
+            
+            /// Demo statistics
+setTimeout(() => {
+    const activeEl = document.getElementById('active-investments');
+    const investedEl = document.getElementById('total-invested');
+    const returnsEl = document.getElementById('expected-returns');
+
+    if (activeEl) activeEl.textContent = "7";
+    if (investedEl) investedEl.textContent = "$24,500";
+    if (returnsEl) returnsEl.textContent = "$31,860";
+}, 1000);
+        }
+        
+        window.onload = init;
+    </script>
+    <script>
+function registerUser() {
+    const name = prompt("Enter your full name:");
+    
+    if (name && name.trim() !== "") {
+        // Save name so dashboard can use it
+        localStorage.setItem("userName", name.trim());
+        
+        // Redirect to dashboard
+        window.location.href = "btc-dashboard.html";
+    } else {
+        alert("Please enter your name to continue.");
+    }
+}
+</script>
+
+</body>
+</html>
